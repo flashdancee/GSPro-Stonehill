@@ -1,120 +1,118 @@
-# Stonehill GSPro course
+<p align="center">
+  <img src="docs/images/stonehill-hero-banner.jpg" alt="Stonehill Golf Club — Sudbury, Ontario (GSPro Custom Course)" width="100%" />
+</p>
 
-> **Current checkpoint (September 2026):** The front-nine beta has been rebuilt
-> from the annotated Stonehill panorama and installed in GSPro. It includes nine
-> enabled holes, official 2025 par and yardages, correctly spaced white/red tees,
-> four pins per hole, aim points, seven mapped penalty-water areas, and physically
-> smoothed greens and tees. The routing is substantially improved but remains a
-> beta pending on-course photographs and playtesting.
+<h1 align="center">Stonehill Golf Club — GSPro Custom Course</h1>
 
-This project is a true-scale reconstruction of Stonehill Golf Club in Sudbury,
-Ontario. The terrain extent covers the entire course, and the current playable
-checkpoint contains the front nine.
+<p align="center">
+  <strong>True-scale Canadian Shield reconstruction of Stonehill Golf Club in Sudbury, Ontario</strong><br/>
+  Built from 2023–24 Ontario LiDAR DTM, 20 cm COOP orthophotography, and 45 geotagged on-course field photographs.
+</p>
 
-## Current state
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v0.6.0--beta.1-2e7d32?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/Scope-Front%20Nine%20(Par%2034)-1565c0?style=flat-square" alt="Front Nine" />
+  <img src="https://img.shields.io/badge/Platform-GSPro%20%2F%20OPCD%20V4-37474f?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/Terrain-1m%20LiDAR%20DTM-6a1b9a?style=flat-square" alt="LiDAR" />
+</p>
 
-- Ontario 2023–24 LiDAR-derived DTM downloaded and cropped to a 2,048 m square.
-- Terrain is in NAD83 / UTM zone 17N (`EPSG:26917`), where units are real metres.
-- A Unity-compatible 2,049 × 2,049, little-endian 16-bit RAW heightmap exists.
-- OSM reference geometry for holes 1 and 2 has been extracted to GeoJSON.
-- A true-scale, layered Inkscape SVG reference has been generated.
-- An openly licensed Ontario COOP 2021 orthophoto has been aligned at exactly
-  one image pixel per terrain metre for spline tracing.
-- `highlighted-stone-hill-panorama-full-transparent.png` identifies the front-nine
-  routing, hole numbers, tee areas, and water features supplied by the course user.
-- OPCD V4 BaseProject dated 2025-12-02 is unpacked as the Stonehill Unity project.
-- GreenKeeper 4.1.0 and the current Blender extension installer are available.
-- Blender 4.2.2 LTS is installed locally with OPCD Tools 3.5.8, Edit Mesh
-  Tools, and LoopTools enabled in a project-local configuration.
-- Inkscape 1.4.2 is installed locally with the official OPCD V4 palette.
+---
 
-## Required application versions
+## Visual Overhaul: Before vs. After (v0.6)
 
-Use the versions embedded in the downloaded OPCD packages. They supersede the
-older public guide where the two disagree:
+The v0.6 rebuild overhauls both **real-life routing accuracy** (re-tracing Holes 3, 4, 6, 7, and 9 directly from the 20 cm orthophoto and 45 geotagged field photos) and **Northern Ontario visual atmosphere** (real daylight skybox, upgraded PBR terrain shader, sculpted 3D bunkers, Canadian Shield rock outcrops, wetland marsh reeds & shrubs, continuous gravel cart paths, and background horizon forest).
 
-- Unity `2018.2.8f1` (declared by `ProjectSettings/ProjectVersion.txt`)
-- Blender `4.2.2+` (enforced by `opcd_installer_1_0_2.py`)
-- Inkscape `1.2+`
-- QGIS 3.x
-- GreenKeeper `4.1.0`
+<p align="center">
+  <img src="docs/images/before-after-v06.jpg" alt="Before v0.5 vs After v0.6 Comparison — Hole 1 and Hole 6" width="100%" />
+</p>
 
-## Terrain import settings
+---
 
-Use `QGIS/exports/stonehill_heightmap_2049_le.raw` in Unity with:
+## Front Nine Aerial Overview
 
-- Depth: 16 bit
-- Byte order: Windows / little-endian
-- Resolution: 2049 × 2049
-- Terrain width: 2048 m
-- Terrain length: 2048 m
-- Terrain height: 80 m
-- Elevation base represented by RAW zero: 240 m
-- Flip vertically: verify against the reference overlay before committing
+<p align="center">
+  <img src="docs/images/v06-overview.jpg" alt="Stonehill Front Nine Aerial Overview (v0.6)" width="100%" />
+</p>
 
-The source DTM ranges from approximately 247.53 m to 315.95 m. The 240–320 m
-encoding leaves safe headroom while preserving centimetre-scale quantization.
+---
 
-## Important SVG note
+## Hole-by-Hole Preview Gallery (v0.6 Unity Renders)
 
-`Inkscape/stonehill_holes_01_02_working.svg` is the imagery-backed tracing
-workspace. `Inkscape/stonehill_holes_01_02_reference.svg` is its vector-only
-baseline. Neither file is yet a Clender-ready production spline. The feature
-fills use the exact registered OPCD V4 palette, but reference labels and
-center-lines remain and the required rough/perimeter/cart-path work is not
-complete. Remove reference-only content and the imagery layer before submission.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole01-tee.jpg" alt="Hole 1 Tee" width="100%" /><br/>
+      <strong>Hole 1 — Par 5 (446 / 388 yd)</strong><br/>
+      <sub>East reed marsh, reflective lake left, crushed gravel path & north Shield rock cut</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole03-approach.jpg" alt="Hole 3 Approach" width="100%" /><br/>
+      <strong>Hole 3 — Par 4 (271 / 232 yd)</strong><br/>
+      <sub>Dogleg southwest into sculpted greenside bunker & naturally contoured green</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole06-tee.jpg" alt="Hole 6 Tee" width="100%" /><br/>
+      <strong>Hole 6 — Par 3 (132 / 95 yd)</strong><br/>
+      <sub>Elevated tee carrying over exposed Canadian Shield granite & twin ponds</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole07-tee.jpg" alt="Hole 7 Tee" width="100%" /><br/>
+      <strong>Hole 7 — Par 4 (227 / 176 yd)</strong><br/>
+      <sub>Drive straight east over the pond past granite ledges to the sharp uphill dogleg</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole08-tee.jpg" alt="Hole 8 Tee" width="100%" /><br/>
+      <strong>Hole 8 — Par 3 (128 / 96 yd)</strong><br/>
+      <sub>Short uphill carry framed by Northern Ontario birch, maple, and conifers</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/v06-hole09-green.jpg" alt="Hole 9 Green" width="100%" /><br/>
+      <strong>Hole 9 — Par 4 (300 / 288 yd)</strong><br/>
+      <sub>Looking back from the 9th green past the pond toward the sweeping valley fairway</sub>
+    </td>
+  </tr>
+</table>
 
-## Regenerate reference files
+---
 
-From this directory:
+## Front Nine Scorecard (Photographed On-Course Signs)
 
-```bash
-python3 Scripts/build_reference.py
-```
+Two selectable tees are exposed in GSPro: **Red** (shared men's red/black markers) and **Yellow** (women's markers), with 4 pin locations per hole and 7 synced water penalty hazards.
 
-This creates the processed GeoJSON, vector reference SVG, imagery-backed working
-SVG, and geometry report from the saved Overpass response.
+| Hole | Par | Index | Men (Red) | Women (Yellow) | Key Features |
+|---:|---:|---:|---:|---:|---|
+| 1 | 5 | 1 | 446 yd | 388 yd | Left lake & east reed marsh, north granite rock wall, dogleg left |
+| 2 | 4 | 3 | 308 yd | 272 yd | Uphill gravel crossing, greenside right bunker |
+| 3 | 4 | 15 | 271 yd | 232 yd | Dogleg SW, north fairway bunker & east greenside bunker |
+| 4 | 4 | 7 | 318 yd* | 293 yd* | South pond carry, north fairway bunker, elevated green |
+| 5 | 3 | 11 | 144 yd | 111 yd | Downhill over gravel crossing to elevated green |
+| 6 | 3 | 9 | 132 yd | 95 yd | Signature Par 3 over twin ponds & exposed Shield granite |
+| 7 | 4 | 13 | 227 yd | 176 yd | Pond drive east to dogleg, sharp uphill approach north |
+| 8 | 3 | 17 | 128 yd | 96 yd | Uphill tree-lined Par 3, lone green-side spruce |
+| 9 | 4 | 5 | 300 yd | 288 yd | Sweeping valley par 4, two right-side ponds, finishes at clubhouse |
+| **OUT** | **34** | — | **2,274 yd** | **1,961 yd** | **4 sculpted bunkers • 7 synced water hazards • 36 pin markers** |
 
-## Launch Blender with OPCD tools
+<sub>*Hole 4 uses scorecard distances pending a photographed tee sign; all other holes reflect photographed on-course signs.</sub>
 
-On this Linux computer, run:
+---
 
-```bash
-./Tools/run-blender-opcd.sh
-```
+## Authoring Stack & Geospatial Sources
 
-This launcher uses the exact Blender 4.2.2 LTS installation and the isolated
-OPCD configuration under `Tools/blender-config`. Do not start this copy of
-Blender directly if you want the OPCD extensions to be available.
+- **Elevation:** Ontario 2023–24 LiDAR-Derived DTM (`EPSG:26917`, 2,048 × 2,048 m, 2,049 × 2,049 16-bit LE RAW, 240–320 m vertical range).
+- **Imagery:** Ontario COOP 2021 leaf-off orthophoto (20 cm native resolution, registered 1:1 with the LiDAR grid).
+- **Field Control:** 45 geotagged on-course photographs (`Source-Pictures/`) + annotated course routing panorama.
+- **Engine & Pipeline:** OPCD V4 BaseProject in Unity `2018.2.8f1`, GreenKeeper `4.1.0`, custom multi-mask PBR terrain shader (`Stonehill/Detailed Terrain`), deterministic C# rebuild + headless Unity `-batchmode` packaging over SSH.
 
-## Launch Inkscape with the OPCD palette
+## Roadmap
 
-On this Linux computer, run:
-
-```bash
-./Tools/run-inkscape-opcd.sh Inkscape/stonehill_holes_01_02_working.svg
-```
-
-The OPCD V4 palette is stored in the isolated Inkscape profile used by this
-launcher. The AppImage uses extract-and-run mode because FUSE is unavailable
-on this system; the first window can therefore take a little longer to appear.
-
-## Current validation checkpoint
-
-See `WINDOWS_HANDOFF.md` for the exact files and first-opening procedure. A new
-Codex session should begin with the prompt in `CONTINUE_ON_WINDOWS.md`.
-
-1. Play all nine holes from both white and red tees in GSPro.
-2. Verify the seven mapped water penalties, aiming, putting, and gimme behavior.
-3. Photograph each hole from its tees, landing area, approach, green, and hazards.
-4. Refine fairway/rough edges, bunker outlines, cart paths, vegetation, and rock
-   placement from those photographs.
-5. Extend the same annotated, deterministic workflow to holes 10–18.
-
-## Accuracy status
-
-The terrain source is authoritative LiDAR-derived elevation. Front-nine routing
-now follows the supplied annotated panorama, while feature edges remain visual
-interpretations rather than survey data. Before release, verify green edges,
-tee decks, bunker outlines, water levels, cart paths, vegetation, and pin areas
-using on-site photographs and playtesting.
+- [x] Authoritative 1 m LiDAR terrain & 20 cm orthophoto alignment
+- [x] Front-nine orthophoto-traced routing, contoured greens, and 4 sculpted bunkers
+- [x] Northern Ontario daylight skybox, Canadian Shield rock outcrops, shoreline reeds, horizon forest & clubhouse
+- [x] Playable `v0.6.0-beta.1` deployed to GSPro (`Stonehill_9H`)
+- [ ] Playtest v0.6 in GSPro (verify putting breaks, bunker play, and hazard drops)
+- [ ] Optimize tree instances to native Unity Terrain Trees for faster GSPro load times
+- [ ] Extend the same orthophoto-traced workflow to the **Back Nine (Holes 10–18)**
